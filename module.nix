@@ -17,22 +17,22 @@ in
 
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [
-      package
+      cfg.package
       pkgs.android-tools
       pkgs.e2fsprogs
       pkgs.iproute2
       pkgs.iptables
       pkgs.nftables
     ];
-    systemd.packages = [ package ];
-    services.udev.packages = [ package ];
+    systemd.packages = [ cfg.package ];
+    services.udev.packages = [ cfg.package ];
     security.polkit.enable = true;
     services.pipewire.enable = lib.mkDefault true;
 
     # Droidloom's paths are the same on every system.
     systemd.mounts = [
       {
-        what = "${package}/lib/droidloom";
+        what = "${cfg.package}/lib/droidloom";
         where = "/usr/lib/droidloom";
         type = "none";
         options = "bind,ro";
@@ -42,9 +42,9 @@ in
       }
     ];
     systemd.tmpfiles.rules = [
-      "L+ /usr/share/droidloom - - - - ${package}/share/droidloom"
+      "L+ /usr/share/droidloom - - - - ${cfg.package}/share/droidloom"
     ]
-    ++ map (name: "L+ /usr/bin/${name} - - - - ${package}/bin/${name}") [
+    ++ map (name: "L+ /usr/bin/${name} - - - - ${cfg.package}/bin/${name}") [
       "droidloom-applications"
       "droidloom-supervisor"
       "droidloom-wayland"
