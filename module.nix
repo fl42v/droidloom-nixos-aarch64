@@ -6,12 +6,12 @@
 }:
 let
   cfg = config.programs.droidloom;
-  package = pkgs.callPackage ./package.nix { inherit (cfg) gapps; };
   dmaHeap = config.boot.kernelPackages.callPackage ./dma-heap.nix { };
 in
 {
   options.programs.droidloom = {
     enable = lib.mkEnableOption "Droidloom, Android applications in native Wayland windows";
+    package = lib.mkPackageOption pkgs "droidloom" { default = pkgs.callPackage ./package.nix { inherit (cfg) gapps; }; };
     gapps = lib.mkEnableOption "Google apps, chosen before Android first starts";
   };
 
